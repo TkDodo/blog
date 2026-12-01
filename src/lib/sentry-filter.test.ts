@@ -61,6 +61,57 @@ describe("shouldDropSentryEvent", () => {
     expect(shouldDropSentryEvent(event)).toBe(false);
   });
 
+  it("drops errors thrown by injected page-snapshot scripts", () => {
+    const event = {
+      tags: { mechanism: "auto.browser.browserapierrors.setTimeout" },
+      exception: {
+        values: [
+          {
+            type: "TypeError",
+            value: "Failed to construct 'URL': Invalid URL",
+            stacktrace: {
+              frames: [
+                {
+                  filename: "https://tkdodo.eu/blog/_astro/page.AE2QAkTt.js",
+                  function: "r",
+                },
+                { filename: "<anonymous>", function: "handlePageLoad" },
+                { filename: "<anonymous>", function: "giveSnapshot" },
+                { filename: "<anonymous>", function: "NodeList.forEach" },
+                { filename: "<anonymous>", function: "?" },
+              ],
+            },
+          },
+        ],
+      },
+    };
+
+    expect(shouldDropSentryEvent(event)).toBe(true);
+  });
+
+  it("keeps Invalid URL errors thrown by site code", () => {
+    const event = {
+      exception: {
+        values: [
+          {
+            type: "TypeError",
+            value: "Failed to construct 'URL': Invalid URL",
+            stacktrace: {
+              frames: [
+                {
+                  filename: "https://tkdodo.eu/blog/_astro/page.AE2QAkTt.js",
+                  function: "isInternalNavigationLink",
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+
+    expect(shouldDropSentryEvent(event)).toBe(false);
+  });
+
   it("keeps unrelated events", () => {
     const event = {
       exception: {
