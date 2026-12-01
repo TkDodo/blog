@@ -30,6 +30,7 @@ interface EventLike {
           filename?: unknown;
           abs_path?: unknown;
           module?: unknown;
+          function?: unknown;
         }>;
       };
     }>;
@@ -60,6 +61,25 @@ function isAbortedTransitionError(event: EventLike): boolean {
   );
 }
 
+// Injected by third-party tooling (browser extensions / headless crawlers),
+// not shipped by this site. It throws inside eval'd `<anonymous>` code while
+// snapshotting the page, which has no effect on the blog itself.
+const INJECTED_SNAPSHOT_FUNCTIONS = ["giveSnapshot", "handlePageLoad"];
+
+function isInjectedSnapshotError(event: EventLike): boolean {
+  return (
+    event.exception?.values?.some(
+      (exceptionValue) =>
+        exceptionValue.stacktrace?.frames?.some(
+          (frame) =>
+            frame.filename === "<anonymous>" &&
+            typeof frame.function === "string" &&
+            INJECTED_SNAPSHOT_FUNCTIONS.includes(frame.function),
+        ) === true,
+    ) === true
+  );
+}
+
 export function shouldDropSentryEvent(event: unknown): boolean {
   const candidateEvent = event as EventLike;
   const candidates: unknown[] = [
@@ -80,6 +100,7 @@ export function shouldDropSentryEvent(event: unknown): boolean {
 
   return (
     isAbortedTransitionError(candidateEvent) ||
+    isInjectedSnapshotError(candidateEvent) ||
     candidates.some(hasEthicalAdsPattern)
   );
 }
