@@ -1,0 +1,20 @@
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -103348,7 +103348,7 @@
+     };
+   } catch (error) {
+     console.error(`Error uploading image ${imagePath}:`, error);
+-    return;
++    throw error;
+   }
+ }
+ async function resolveImagePath(ogImage, imagesDir, contentDir) {
+@@ -105120,6 +105120,7 @@
+     }
+     if (errorCount > 0) {
+       R2.warn(`Errors: ${errorCount}`);
++      process.exitCode = 1;
+     }
+   }
+ });

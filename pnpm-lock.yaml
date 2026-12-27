@@ -8,6 +8,9 @@ patchedDependencies:
   expressive-code-twoslash@0.5.3:
     hash: 335c5ca59a22d30f81caa6e6e6f95ee7ff02349140dac74e6b9bf7a2a8038261
     path: patches/expressive-code-twoslash@0.5.3.patch
+  sequoia-cli@0.5.6:
+    hash: 07be0579cacd412af6e2674f3fb82769f06c9c9c4fd9c572f9c3d86f72a0d897
+    path: patches/sequoia-cli@0.5.6.patch
 
 importers:
 
@@ -166,7 +169,7 @@ importers:
         version: 3.0.2
       sequoia-cli:
         specifier: ^0.5.6
-        version: 0.5.6(typescript@5.9.3)
+        version: 0.5.6(patch_hash=07be0579cacd412af6e2674f3fb82769f06c9c9c4fd9c572f9c3d86f72a0d897)(typescript@5.9.3)
       sharp:
         specifier: ^0.34.4
         version: 0.34.4
@@ -11876,7 +11879,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  sequoia-cli@0.5.6(typescript@5.9.3):
+  sequoia-cli@0.5.6(patch_hash=07be0579cacd412af6e2674f3fb82769f06c9c9c4fd9c572f9c3d86f72a0d897)(typescript@5.9.3):
     dependencies:
       '@atproto/api': 0.18.21
       '@atproto/oauth-client-node': 0.3.17

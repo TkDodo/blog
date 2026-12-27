@@ -87,7 +87,8 @@
   },
   "pnpm": {
     "patchedDependencies": {
-      "expressive-code-twoslash@0.5.3": "patches/expressive-code-twoslash@0.5.3.patch"
+      "expressive-code-twoslash@0.5.3": "patches/expressive-code-twoslash@0.5.3.patch",
+      "sequoia-cli@0.5.6": "patches/sequoia-cli@0.5.6.patch"
     }
   }
 }
