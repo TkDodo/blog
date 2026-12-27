@@ -95,7 +95,7 @@ function renderFrontmatter(data: Frontmatter) {
   if (Array.isArray(tags) && tags.length > 0) {
     lines.push("tags:");
     for (const tag of tags) {
-      lines.push(`  - ${toYamlScalar(tag)}`);
+      lines.push(`  - ${toYamlScalar(String(tag))}`);
     }
   }
 

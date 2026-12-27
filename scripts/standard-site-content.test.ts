@@ -53,6 +53,7 @@ slug: my-custom-post
 tags:
   - React
   - TypeScript
+  - 2026
 ---
 
 import Aside from '@components/Aside'
@@ -88,6 +89,7 @@ Article source
     expect(generated).toContain('ogImage: "my-custom-post.png"');
     expect(generated).toContain('slug: "my-custom-post"');
     expect(generated).toContain('- "React"');
+    expect(generated).toContain('- "2026"');
     expect(generated).toContain(
       "Source metadata is generated for standard.site publishing.",
     );
